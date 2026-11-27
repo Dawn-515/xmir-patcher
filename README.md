@@ -12,11 +12,12 @@ Firmware patcher for Xiaomi routers
 
 ### Windows
 
-* Run `run.bat`
+* Install `uv` (recommended) or Python 3.8+
+* Run `run.bat` (first run bootstraps `.venv` from `pyproject.toml`)
 
 ### Linux / Mac OS
 
-* Install python 3.8+ and openssl
+* Install `uv` (recommended) or python 3.8+ and openssl
 * Run `run.sh`
 
 ## Donations
