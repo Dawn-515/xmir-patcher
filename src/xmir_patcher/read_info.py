@@ -14,7 +14,7 @@ import requests
 from xmir_patcher import xmir_base
 from xmir_patcher import gateway
 from xmir_patcher.gateway import die
-from xmir_patcher.envbuffer import EnvBuffer
+from xmir_patcher.formats.envbuffer import EnvBuffer
 
 
 class RootFS():

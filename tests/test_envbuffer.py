@@ -4,7 +4,7 @@
 import binascii
 import unittest
 
-from xmir_patcher.envbuffer import EnvBuffer
+from xmir_patcher.formats.envbuffer import EnvBuffer
 
 
 class TestEnvBuffer(unittest.TestCase):

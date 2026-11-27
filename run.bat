@@ -22,14 +22,6 @@ if not exist "%PY%" (
 "%PY%" -m pip install --quiet -e . || (echo ERROR: XMiR: dependency install failed. & exit /b 1)
 
 :havepy
-if "%~1"=="" goto menu
-
-rem -- "run.bat connect6.py [args]" and "run.bat connect6 [args]" both work
-set "MOD=%~1"
-set "MOD=%MOD:.py=%"
-"%PY%" -m xmir_patcher.%MOD% %2 %3 %4 %5 %6 %7 %8 %9
-goto :EOF
-
-:menu
-"%PY%" -m xmir_patcher.menu
+rem -- bare names resolve into subpackages: run.bat connect6 == run.bat exploits.connect6
+"%PY%" -m xmir_patcher %*
 goto :EOF

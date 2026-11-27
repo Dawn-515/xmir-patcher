@@ -169,7 +169,7 @@ if action == 'install':
   #  gw.run_cmd(f"chmod +x {fn_remote_u} ; {fn_remote_u}")
 
 if action == 'install':
-  from xmir_patcher import po2lmo
+  from xmir_patcher.formats import po2lmo
   for filename in [fn for fn in os.listdir(fn_dir) if fn.split(".")[-1] in ['po']]:
     fname = fn_dir + filename
     print('Convert file "{}" to LMO ...'.format(fname))

@@ -13,9 +13,9 @@ from xmir_patcher import xmir_base
 from xmir_patcher import gateway
 from xmir_patcher.gateway import die
 from xmir_patcher import read_info
-from xmir_patcher import activate_boot
-from xmir_patcher import xqmodel
-from xmir_patcher.devtree import *
+from xmir_patcher.install import activate_boot
+from xmir_patcher.formats import xqmodel
+from xmir_patcher.formats.devtree import *
 import fdt
 
 

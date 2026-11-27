@@ -190,7 +190,7 @@ if __name__ == "__main__":
   
   '''
   fn_out = fn_inp
-  from xmir_patcher import po2lmo
+  from xmir_patcher.formats import po2lmo
   lmo3 = po2lmo.Lmo(verbose = 0)
   lmo3.load_from_list(lmo.entries)
   lmo3.save_to_bin(fn_out)

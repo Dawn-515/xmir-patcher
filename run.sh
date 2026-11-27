@@ -11,12 +11,8 @@ export PYTHONUNBUFFERED=TRUE
 
 # preferred path: uv (manages venv + deps + project install from pyproject.toml)
 if command -v uv > /dev/null 2>&1 ; then
-	if [ "$1" = "" ]; then
-		exec uv run xmir-patcher
-	fi
-	MOD="${1%.py}"
-	shift
-	exec uv run python -m "xmir_patcher.$MOD" "$@"
+	# bare names resolve into subpackages: ./run.sh install_fw == ./run.sh install.install_fw
+	exec uv run xmir-patcher "$@"
 fi
 
 # fallback path: plain python3 + venv + pip
@@ -49,12 +45,6 @@ if ! python3 -c "import xmir_patcher" > /dev/null 2>&1 ; then
 	python3 -m pip install -e .
 fi
 
-if [ "$1" = "" ]; then
-	python3 -m xmir_patcher.menu
-else
-	MOD="${1%.py}"
-	shift
-	python3 -m "xmir_patcher.$MOD" "$@"
-fi
+python3 -m xmir_patcher "$@"
 
 #deactivate

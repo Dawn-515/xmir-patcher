@@ -9,7 +9,7 @@ import ctypes
 import binascii
 
 from xmir_patcher import xmir_base
-from xmir_patcher.envbuffer import *
+from xmir_patcher.formats.envbuffer import *
 
 
 class XQImgHdr(ctypes.Structure):
@@ -29,8 +29,8 @@ class XQImgFile(ctypes.Structure):
               ("dummy",   ctypes.c_short),
               ("name",    ctypes.c_char * 32)] # Filename
 
-from xmir_patcher.xqmodel import xqModelList
-from xmir_patcher.xqmodel import get_modelid_by_name
+from xmir_patcher.formats.xqmodel import xqModelList
+from xmir_patcher.formats.xqmodel import get_modelid_by_name
 
 def DIE(msg):
   print('ERROR:', msg)

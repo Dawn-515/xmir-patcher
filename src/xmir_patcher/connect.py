@@ -25,7 +25,7 @@ if gw.status < 1:
 dn = gw.device_name
 
 if gw.model_id > 0 and gw.model_id < gw.get_modelid_by_name('R2100'):
-    from xmir_patcher import connect1  # c_upload/netspeed
+    from xmir_patcher.exploits import connect1  # c_upload/netspeed
     sys.exit(0)
 
 #if dn in 'R2100 R2350 RM1800 RM2100 RA67':
@@ -57,9 +57,9 @@ if True:
         print(f'hackCheck version =', hackCheck)
 
     exp_modules = [
-        'connect6',  # arn_switch/start_binding
-        'connect5',  # smartcontroller
-        'connect7',  # get_icon
+        'exploits.connect6',  # arn_switch/start_binding/set_mac_filter/datacenter7
+        'exploits.connect5',  # smartcontroller
+        'exploits.connect7',  # get_icon
     ]
     for mod_name in exp_modules:
         try:

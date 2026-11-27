@@ -8,7 +8,7 @@ from xmir_patcher import xmir_base
 from xmir_patcher import gateway
 from xmir_patcher.gateway import die
 from xmir_patcher import read_info
-from xmir_patcher.envbuffer import EnvBuffer
+from xmir_patcher.formats.envbuffer import EnvBuffer
 
 
 def breed_boot_change(gw, dev, fw_num, fw_addr, fw_name):

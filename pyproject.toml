@@ -20,7 +20,7 @@ dependencies = [
 ]
 
 [project.scripts]
-xmir-patcher = "xmir_patcher.menu:main"
+xmir-patcher = "xmir_patcher.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/xmir_patcher"]

@@ -30,7 +30,7 @@ if sys.version_info < (3,8,0):
   sys.exit(1)
 
 from multiprocessing import shared_memory
-from xmir_patcher import xqmodel
+from xmir_patcher.formats import xqmodel
 
 
 class ExploitFixed(Exception): pass
@@ -1359,8 +1359,9 @@ class Gateway():
 #===============================================================================
 
 def import_module(mod_name, gw):
+    # mod_name: dotted path relative to the package, e.g. 'exploits.connect6'
     import importlib.util
-    mod_fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"{mod_name}.py")
+    mod_fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), *mod_name.split('.')) + '.py'
     full_name = f"{__package__}.{mod_name}"
     mod_spec = importlib.util.spec_from_file_location(full_name, mod_fn)
     mod_object = importlib.util.module_from_spec(mod_spec)

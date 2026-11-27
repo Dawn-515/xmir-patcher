@@ -39,12 +39,12 @@ def menu1_process(id):
     return [ "gateway", ip_addr ]
   if id == 2: return "connect"
   if id == 3: return "read_info"
-  if id == 4: return "create_backup"
-  if id == 5: return "install_lang"
-  if id == 6: return "install_ssh"
-  if id == 7: return "install_fw"
+  if id == 4: return "install.create_backup"
+  if id == 5: return "install.install_lang"
+  if id == 6: return "install.install_ssh"
+  if id == 7: return "install.install_fw"
   if id == 8: return "__menu2"
-  if id == 9: return "reboot"
+  if id == 9: return "tools.reboot"
   if id == 0: sys.exit(0)
   return None
 
@@ -65,14 +65,14 @@ def menu2_process(id):
   if id == 1:
     ip_addr = input("Enter device IP-address: ")
     return [ "gateway", ip_addr ]
-  if id == 2: return "passw"
-  if id == 3: return "read_dmesg"
-  if id == 4: return [ "create_backup", "part" ]
-  if id == 5: return [ "install_lang", "uninstall" ]
-  if id == 6: return "activate_boot"
-  if id == 7: return [ "install_bl", "breed" ]
+  if id == 2: return "tools.passw"
+  if id == 3: return "tools.read_dmesg"
+  if id == 4: return [ "install.create_backup", "part" ]
+  if id == 5: return [ "install.install_lang", "uninstall" ]
+  if id == 6: return "install.activate_boot"
+  if id == 7: return [ "install.install_bl", "breed" ]
   if id == 8: return "test"
-  if id == 9: return "reboot"
+  if id == 9: return "tools.reboot"
   if id == 0: return "__menu1"
   return None
 
