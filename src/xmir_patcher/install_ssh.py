@@ -5,9 +5,9 @@ import os
 import sys
 import time
 
-import xmir_base
-from gateway import *
-import read_info
+from xmir_patcher import xmir_base
+from xmir_patcher.gateway import *
+from xmir_patcher import read_info
 
 gw = Gateway()
 

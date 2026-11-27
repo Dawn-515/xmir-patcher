@@ -6,8 +6,8 @@ import sys
 import time
 import requests
 
-import xmir_base
-from gateway import *
+from xmir_patcher import xmir_base
+from xmir_patcher.gateway import *
 
 web_password = True
 if len(sys.argv) > 1 and sys.argv[0].endswith('connect6.py'):

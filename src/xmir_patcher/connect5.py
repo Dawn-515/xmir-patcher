@@ -14,8 +14,8 @@ import requests
 import urllib
 import json
 
-import xmir_base
-from gateway import *
+from xmir_patcher import xmir_base
+from xmir_patcher.gateway import *
 
 die_if_sshOk = True
 web_password = True

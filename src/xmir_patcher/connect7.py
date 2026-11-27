@@ -5,8 +5,8 @@ import sys
 import os
 import time
 import requests
-import xmir_base
-from gateway import *
+from xmir_patcher import xmir_base
+from xmir_patcher.gateway import *
 
 web_password = True
 if len(sys.argv) > 1 and sys.argv[0].endswith('connect7.py'):
@@ -68,7 +68,7 @@ def get_firewall_rule(rule_name):
     return res.stdout if res else None
 
 def add_firewall_rule(rule_name, program):
-    import shexec
+    from xmir_patcher import shexec
     exename = 'netsh.exe'
     params = f'advfirewall firewall add rule name={rule_name} dir=in action=allow "program={program}" enable=yes protocol=TCP'
     try:
@@ -122,7 +122,8 @@ class XmirHttpServer(HTTPServer):
     
     def server_bind(self):
         import ssl
-        root_dir = os.path.dirname(os.path.abspath(__file__))
+        # this file: <root>/src/xmir_patcher/connect7.py  ->  root = up 3 levels
+        root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         certfile = f'{root_dir}/data/https/cert.crt'
         keyfile  = f'{root_dir}/data/https/cert.key'
         ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)

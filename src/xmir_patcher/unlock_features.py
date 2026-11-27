@@ -5,10 +5,8 @@ import os
 import sys
 import time
 
-import xmir_base
-from gateway import *
-
-cwd = os.path.dirname(os.path.abspath(__file__))
+from xmir_patcher import xmir_base
+from xmir_patcher.gateway import *
 
 gw = Gateway()
 

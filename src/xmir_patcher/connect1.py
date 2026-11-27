@@ -12,8 +12,8 @@ import socket
 import tarfile
 import gzip
 
-import xmir_base
-from gateway import *
+from xmir_patcher import xmir_base
+from xmir_patcher.gateway import *
 
 
 gw = create_gateway(ssh_port = 122, die_if_sshOk = True, die_if_ftpOk = False)
