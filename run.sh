@@ -2,11 +2,24 @@
 
 set -e
 
-if [ ! -f "./xmir_base/xmir_init.py" ]; then
+if [ ! -f "./src/xmir_patcher/gateway.py" ]; then
 	echo "ERROR: XMiR: Current working directory not correct!"
 	exit 1
 fi
 
+export PYTHONUNBUFFERED=TRUE
+
+# preferred path: uv (manages venv + deps + project install from pyproject.toml)
+if command -v uv > /dev/null 2>&1 ; then
+	if [ "$1" = "" ]; then
+		exec uv run xmir-patcher
+	fi
+	MOD="${1%.py}"
+	shift
+	exec uv run python -m "xmir_patcher.$MOD" "$@"
+fi
+
+# fallback path: plain python3 + venv + pip
 PY3_PATH=`which python3`
 if [ ! -e "$PY3_PATH" ]; then
 	echo "ERROR: XMiR: python3 binary not found!"
@@ -32,25 +45,16 @@ if [ ! -e "$VIRTUAL_ENV" ] || ! type deactivate &> /dev/null ; then
 	exit 1
 fi
 
-SSH2_PKG=`find ./venv -type d -wholename '*/site-packages/ssh2_python*' | wc -l | tr -d ' '`
-if [ "$SSH2_PKG" = "0" ]; then
-	# install
-	python3 -m pip install -r requirements.txt
-	# check
-	SSH2_PKG=`find ./venv -type d -wholename '*/site-packages/ssh2_python*' | wc -l | tr -d ' '`
-	if [ "$SSH2_PKG" = "0" ]; then
-		echo "ERROR: XMiR: python3 package 'ssh2-python' not installed!"
-		deactivate
-		exit 1
-	fi
+if ! python3 -c "import xmir_patcher" > /dev/null 2>&1 ; then
+	python3 -m pip install -e .
 fi
 
-export PYTHONUNBUFFERED=TRUE
-
 if [ "$1" = "" ]; then
-	python3 menu.py
+	python3 -m xmir_patcher.menu
 else
-	python3 "$@"
+	MOD="${1%.py}"
+	shift
+	python3 -m "xmir_patcher.$MOD" "$@"
 fi
 
 #deactivate
