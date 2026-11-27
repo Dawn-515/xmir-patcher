@@ -14,15 +14,23 @@ SSH/telnet，然后安装永久 SSH、读取设备信息、转储/刷写固件�
 
 ## 如何运行
 
-- **Windows**：`run.bat` → 交互菜单；`run.bat <script>.py [参数]` → 直接运行单个脚本。
-  使用仓库内置的 `python/` 嵌入式 Python 3.8（已提交进 git）。`!START.bat` 只是新开一个
-  控制台窗口运行菜单。
-- **Linux/macOS**：`./run.sh`（自动创建 `venv/` 并安装 `requirements.txt`）或
-  `./run.sh <script>.py [参数]`。需要 Python 3.8+（gateway.py 中硬性检查）和 openssl。
-- **必须在仓库根目录运行**：`config.txt`、`tmp/`、`outdir/`、`backups/`、`data/` 等路径全部
-  是相对路径；`run.sh` 会校验这一点。
-- `menu.py` 把每个菜单项作为子进程运行（`sys.executable script.py`），因此所有顶层脚本
-  必须保持"可独立运行、自行配置"。
+代码位于 `src/xmir_patcher/` 包中，模块既可以被导入也可以作为工具运行：
+`python -m xmir_patcher.<name>`（如 `python -m xmir_patcher.connect6`）；
+`xmir-patcher` 控制台入口指向 `xmir_patcher.menu:main`。
+
+- **Windows**：`run.bat` → 交互菜单；`run.bat <模块名> [参数]`（`.py` 后缀可省，内部映射为
+  `-m xmir_patcher.<模块名>`）→ 直接运行单个脚本。使用仓库内置的 `python/` 嵌入式
+  Python 3.8（已提交进 git；其 `python38._pth` 把 `..\src` 加入 sys.path，免安装即可运行）。
+  `!START.bat` 只是新开一个控制台窗口运行菜单。
+- **Linux/macOS**：`./run.sh`（优先走 `uv run`；无 uv 时创建 `venv/` 并 `pip install -e .`）或
+  `./run.sh <模块名> [参数]`。依赖统一由 `pyproject.toml` 声明（requirements.txt 已移除）。
+  需要 Python 3.8+（gateway.py 中硬性检查）和 openssl。
+- **必须在仓库根目录运行**：`config.txt`、`tmp/`、`outdir/`、`backups/`、`data/`、`firmware/`
+  等路径全部是相对路径；`run.sh` 会校验这一点。
+- `menu.py` 把每个菜单项作为子进程运行（`sys.executable -m xmir_patcher.<name>`），因此所有
+  顶层脚本必须保持"可独立运行、自行配置"。
+- **测试**：`python -m unittest discover -s tests -t .`（纯 stdlib，无需额外依赖；
+  内置解释器 `python/python.exe` 即可运行）。
 
 ## 架构
 
@@ -56,8 +64,9 @@ SSH/telnet，然后安装永久 SSH、读取设备信息、转储/刷写固件�
 
 `connect.py` 是入口：`model_id` 小于 R2100 的旧机型 → `connect1.py`（c_upload/netspeed
 exploit，`ssh_port=122`）；其余机型按列表 `['connect6', 'connect5', 'connect7']` 顺序用
-`import_module(name, gw)` 加载，直到某个成功。`import_module` 把现成的 gateway 对象注入为
-`inited_gw`，每个模块都以如下模式开头：
+`import_module(name, gw)` 加载，直到某个成功。`import_module` 按文件路径加载与 gateway.py
+同目录的 `connectN.py`（以 `xmir_patcher.connectN` 全名注册进 sys.modules），并把现成的
+gateway 对象注入为 `inited_gw`，每个模块都以如下模式开头：
 
 ```python
 try:
@@ -102,13 +111,16 @@ ShellExecute code"），不要把这些名字"恢复"成规范的 `lpVerb`/`Shel
   名与别名。`model_id` 按数字排序并被代码直接比较（区分新旧机型分支）。
   **新增机型支持改这里。**
 - `envbuffer.py` —— u-boot/breed env 分区编解码（带 CRC32 前缀的 `key\0value\0` 块）。
-- `devtree.py` + `xmir_base/fdt` —— 最小化扁平 DTB 读取器，供 `install_fw.py` 使用。
+- `devtree.py` + `xmir_base/fdt`（现位于 `src/xmir_patcher/` 下）—— 最小化扁平 DTB 读取器，
+  供 `install_fw.py` 使用。
 - `xqimage.py` —— 官方 XQ `HDR1` 固件镜像头解析/构建（`miwifi_ssh.bin` 格式）；目前仅被
   已停用的历史模块 `connect3.py` 引用。
-- `xmir_base/` —— 内置（vendored）第三方包：`fdt`、`telnetlib`（stdlib 版本在
-  Python 3.13 被移除）、`ubireader`（UBI/UBIFS）。每个脚本第一行 `import xmir_base` 会把
-  `xmir_base/` 与仓库根目录插到 `sys.path` 最前面，使 `import telnetlib`/`import fdt` 解析到
-  内置副本——它必须保持在 import 顺序的最前面。
+- `src/xmir_patcher/xmir_base/` —— 内置（vendored）第三方包：`fdt`、`telnetlib`（stdlib 版本
+  在 Python 3.13 被移除）、`ubireader`（UBI/UBIFS）。`from xmir_patcher import xmir_base`
+  （gateway.py 与各入口脚本都会执行）唯一的作用是把本目录插到 `sys.path` 最前面，使 vendored
+  包的绝对自引用（`from ubireader import ...`）与 `import telnetlib`/`import fdt` 解析到内置
+  副本——vendored 代码因此保持零修改字节拷贝，这个引导 import 必须出现在任何 vendored 模块
+  使用之前。
 
 ### 功能脚本（菜单项）
 
@@ -141,6 +153,8 @@ ShellExecute code"），不要把这些名字"恢复"成规范的 `lpVerb`/`Shel
   注意：`data/` 被列在 `.gitignore` 中但其文件已被跟踪——以后往这里加新文件需要
   `git add -f`。
 - `kmod/`、`bootloader/` —— 预编译内核模块与 bootloader 镜像。
+- 这些目录（连同 `firmware/`）留在仓库根、按 cwd 相对路径寻址，属于运行时**工作区**：
+  不打进 wheel（`pyproject.toml` 中 wheel 仅含 `src/xmir_patcher`，sdist 额外携带它们）。
 - `tmp/`、`outdir/`、`backups/`、`venv/`、`config.txt`、`full_info.txt` 是运行时产物
   （backups/ 与 venv/ 等按 .gitignore 规则处理）。
 
@@ -149,8 +163,8 @@ ShellExecute code"），不要把这些名字"恢复"成规范的 `lpVerb`/`Shel
 - 提交信息风格：`subsystem: Short description`，subsystem 为本次改动的主要文件/模块名，
   例如 `connect6: Add new exploit "datacenter7" (for RP04/RP08)`、`gateway: Add support
   https`、`kmod: Add kmods for 6.6 linux kernels (only for ARM64)`。
-- 每个入口脚本都以 `#!/usr/bin/env python3` / `-*- coding: utf-8 -*-` / `import xmir_base`
-  头部块开头。
+- 每个入口脚本都以 `#!/usr/bin/env python3` / `-*- coding: utf-8 -*-` 头部块开头；跨模块
+  引用一律用 `xmir_patcher.*` 包绝对导入，脚本可独立运行：`python -m xmir_patcher.<name>`。
 - 致命错误统一用 gateway.py 的 `die()`（打印 + `sys.exit`）；其余输出全为控制台
   `print(..., flush=True)`，没有 GUI。
 - 远程文件上传后一律 MD5 校验；远程命令一律走 `gw.run_cmd()`（不要直接用裸 socket），
