@@ -44,8 +44,9 @@ SSH、转储与刷写固件、解锁网页隐藏功能、安装翻译、更换 b
 
 * Install `uv` (recommended) or Python 3.8+
 * Run `run.bat`（首次运行自动创建 `.venv` 并安装依赖）
-* 单步运行：`run.bat connect`、`run.bat gateway 192.168.31.1`
-  （模块名对应 `src/xmir_patcher/` 下的脚本）
+* 单步运行：`run.bat connect`、`run.bat gateway 192.168.31.1`、
+  `run.bat install_fw`（裸模块名自动解析到 `src/xmir_patcher/` 各子包，
+  完整点分名如 `install.install_fw` 亦可）
 
 ### Linux / Mac OS
 
@@ -64,7 +65,7 @@ SSH、转储与刷写固件、解锁网页隐藏功能、安装翻译、更换 b
 ```bash
 uv sync                                          # 依赖 + 可编辑安装（Python 钉 3.13）
 uv run python -m unittest discover -s tests -t . # 测试（纯 stdlib，无需设备）
-uv run python -m xmir_patcher.<name>             # 直接运行任一工具模块
+uv run xmir-patcher install_fw                    # 单步运行任一工具模块（裸名自动解析）
 ```
 
 项目结构、架构要点与贡献约定（面向代理/开发者）见 [AGENTS.md](AGENTS.md)。

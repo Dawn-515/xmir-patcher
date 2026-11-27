@@ -5,13 +5,20 @@
 ## 项目
 
 PC 端 Python 工具，在局域网内 root 并修补小米/红米路由器的官方 MiWiFi 固件。
-无构建系统、无 linter；代码全部在 `src/xmir_patcher/` 包内。
+无构建系统、无 linter；代码全部在 `src/xmir_patcher/` 包内。包布局：
+顶层为核心（`cli` 统一分派、`menu`、`gateway`、`connect` 分派器、`read_info`），
+子包 `exploits/`（connect1–7 + shexec）、`install/`（install_ssh/install_fw/
+install_lang/install_bl/unlock_features/activate_boot/create_backup）、
+`formats/`（envbuffer/devtree/xqimage/po2lmo/lmo2po/xqmodel）、
+`tools/`（reboot/passw/read_dmesg）、`xmir_base/`（vendored，零修改）。
+裸名由 `cli.resolve()` 按文件系统解析成点分名，新增模块放入相应子包即自动可用。
 
 ## 常用命令
 
 ```bash
 uv run xmir-patcher                                # 交互菜单（等价 run.bat）
-uv run python -m xmir_patcher.<name> [参数]         # 单脚本（等价 run.bat <name>）
+uv run xmir-patcher install_fw [参数]               # 单脚本：裸名自动解析进子包（等价 run.bat install_fw）
+uv run python -m xmir_patcher.install.install_fw   # 完整点分名亦可
 uv run python -m unittest discover -s tests -t .    # 测试（纯 stdlib）
 ```
 
@@ -45,7 +52,8 @@ arn_switch/start_binding/smartcontroller CVE-2023-26319/get_icon/datacenter7）�
 **用可观测标记验证生效**（connect6：写读 uci `iperf_test_thr` 数字；connect5：把系统
 时间改成 2033-01-02 03:04 再读回；connect7：本地 HTTPS 服务器 + `name=/../..` 路径
 穿越写出 payload.sh，按数值分发命令、同样经 uci 读回）→ 开 SSH 后 `gw.post_connect()`。
-新增 exploit：写 `connectN.py` 并登记进 `connect.py` 的 `exp_modules`。
+新增 exploit：写 `exploits/connectN.py` 并把 `exploits.connectN` 登记进
+`connect.py` 的 `exp_modules`。
 `connect2/3/4` 是被注释停用的历史模块。
 
 ### 其他关键点
