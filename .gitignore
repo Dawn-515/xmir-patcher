@@ -6,3 +6,8 @@ tmp/
 outdir/
 config.txt
 full_info.txt
+backups/
+dist/
+build/
+.venv/
+*.egg-info/

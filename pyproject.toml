@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "xmir-patcher"
+version = "0.1.0"
+description = "Firmware patcher for Xiaomi routers"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "charset_normalizer",
+    "idna",
+    "urllib3",
+    "certifi",
+    "requests",
+    "pyftpdlib",
+    "ssh2-python>=0.27.0 ; python_version<'3.12'",
+    "ssh2-python>=1.1.1 ; python_version>='3.12'",
+]
+
+[project.scripts]
+xmir-patcher = "xmir_patcher.menu:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/xmir_patcher"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/data",
+    "/kmod",
+    "/bootloader",
+    "/firmware",
+    "/tests",
+    "/run.sh",
+    "/run.bat",
+]
