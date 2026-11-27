@@ -19,9 +19,10 @@ SSH/telnet，然后安装永久 SSH、读取设备信息、转储/刷写固件�
 `xmir-patcher` 控制台入口指向 `xmir_patcher.menu:main`。
 
 - **Windows**：`run.bat` → 交互菜单；`run.bat <模块名> [参数]`（`.py` 后缀可省，内部映射为
-  `-m xmir_patcher.<模块名>`）→ 直接运行单个脚本。使用仓库内置的 `python/` 嵌入式
-  Python 3.8（已提交进 git；其 `python38._pth` 把 `..\src` 加入 sys.path，免安装即可运行）。
-  `!START.bat` 只是新开一个控制台窗口运行菜单。
+  `-m xmir_patcher.<模块名>`）→ 直接运行单个脚本。运行器优先使用项目 `.venv`，首次运行时
+  自动引导（有 `uv` 则 `uv sync`，否则系统 Python 建 venv + `pip install -e .`）。
+  早先仓库内置的 `python/` 嵌入式 3.8（含 `python38._pth`、`python/xmir_base` 副本）已删除，
+  zip 下载不再自带解释器。`!START.bat` 只是新开一个控制台窗口调用 run.bat。
 - **Linux/macOS**：`./run.sh`（优先走 `uv run`；无 uv 时创建 `venv/` 并 `pip install -e .`）或
   `./run.sh <模块名> [参数]`。依赖统一由 `pyproject.toml` 声明（requirements.txt 已移除）。
   需要 Python 3.8+（gateway.py 中硬性检查）和 openssl。
@@ -30,7 +31,7 @@ SSH/telnet，然后安装永久 SSH、读取设备信息、转储/刷写固件�
 - `menu.py` 把每个菜单项作为子进程运行（`sys.executable -m xmir_patcher.<name>`），因此所有
   顶层脚本必须保持"可独立运行、自行配置"。
 - **测试**：`python -m unittest discover -s tests -t .`（纯 stdlib，无需额外依赖；
-  内置解释器 `python/python.exe` 即可运行）。
+  `uv run` 或 `.venv` 内解释器均可运行）。
 
 ## 架构
 
@@ -142,12 +143,11 @@ ShellExecute code"），不要把这些名字"恢复"成规范的 `lpVerb`/`Shel
   `create_backup.py` 全量转储 MTD 到 `backups/`。`install_bl.py breed|uboot` 刷 `bootloader/`
   中的镜像（breed 仅限 R3G/R3P/RM2100）。`activate_boot.py` 在 breed 或官方 u-boot 的 env 中
   切换启动分区/内核地址（官方 uboot 有单独实现的 env 写入算法）。
-- 小型工具：`reboot.py`、`passw.py`、`read_dmesg.py`、`gateway.py <ip>`（修改设备 IP）。
+- 小型工具：`reboot`、`passw`、`read_dmesg`、`gateway <ip>`（修改设备 IP；均经
+  `python -m xmir_patcher.<name>` 调用）。
 
 ### 提交进 git 的二进制/payload 目录
 
-- `python/` —— Windows 嵌入式 Python 3.8 及依赖（requests、ssh2-python、pyftpdlib 等）；
-  `run.bat` 使用的就是它。
 - `data/payload/`、`data/payload_ssh/` —— 各架构 busybox / dropbearmulti 二进制、sh 脚本、
   `speedtest_urls.xml`；`data/https/` —— 本地 HTTPS 服务器证书；`data/*.sh`、`data/*.po`。
   注意：`data/` 被列在 `.gitignore` 中但其文件已被跟踪——以后往这里加新文件需要
