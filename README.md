@@ -1,7 +1,7 @@
-[![Download latest](https://img.shields.io/badge/⏬-Download_latest-green)](https://github.com/openwrt-xiaomi/xmir-patcher/archive/refs/heads/main.zip)
-[![dowloads](https://raw.githubusercontent.com/openwrt-xiaomi/xmir-patcher/gh-pages/traffic/clones.svg)](https://github.com/openwrt-xiaomi/xmir-patcher/archive/refs/heads/main.zip)
-[![GitHub Stars](https://img.shields.io/github/stars/openwrt-xiaomi/xmir-patcher?style=flat)](https://github.com/openwrt-xiaomi/xmir-patcher/stargazers)
-[![ViewCount](https://views.whatilearened.today/views/github/openwrt-xiaomi/xmir-patcher.svg)](https://github.com/openwrt-xiaomi/xmir-patcher)
+[![Download latest](https://img.shields.io/badge/⏬-Download_latest-green)](https://github.com/Dawn-515/xmir-patcher/archive/refs/heads/dev.zip)
+[![dowloads](https://raw.githubusercontent.com/Dawn-515/xmir-patcher/gh-pages/traffic/clones.svg)](https://github.com/Dawn-515/xmir-patcher/archive/refs/heads/dev.zip)
+[![GitHub Stars](https://img.shields.io/github/stars/Dawn-515/xmir-patcher?style=flat)](https://github.com/Dawn-515/xmir-patcher/stargazers)
+[![ViewCount](https://views.whatilearened.today/views/github/Dawn-515/xmir-patcher.svg)](https://github.com/Dawn-515/xmir-patcher)
 [![Donations Page](https://github.com/andry81-cache/gh-content-static-cache/raw/master/common/badges/donate/donate.svg)](https://github.com/remittor/donate)
 
 # XMiR-Patcher
@@ -79,6 +79,34 @@ firmware/                用户放入待刷写的固件文件
 tmp/ outdir/ backups/    运行时产物（已被 gitignore）
 tests/                   unittest 套件
 ```
+
+## 许可证
+
+本项目顶层代码采用 [MIT](LICENSE)。**边界声明**：`src/xmir_patcher/xmir_base/`
+为 vendored 第三方组件，各自保留原许可证、不受 MIT 覆盖——
+
+| 组件 | 许可证 |
+|---|---|
+| ubireader | GPL-3.0-or-later |
+| fdt | Apache-2.0 |
+| telnetlib（stdlib 回移） | PSF |
+
+其中 `ubireader` 由 `install/install_fw.py` 在运行时 import；就包含该组件的组合
+分发，以 GPL-3.0+ 的义务为准。
+
+## 维护（fork 徽章自托管）
+
+clone/view 计数徽章由本仓库自带的 `Collect GitHub Traffic` 工作流发布到
+`gh-pages` 分支（fork 继承后需一次性配置）：
+
+1. fork 的 Settings → Actions → General：Workflow permissions 改为
+   *Read and write*
+2. Secrets 中添加 `GH_PAT`（对本仓库有写权限的 PAT；GitHub traffic API 不接受
+   Actions 内置的 `GITHUB_TOKEN`）
+3. Actions 页手动运行一次该工作流并勾选 `init_pages=true`，创建 gh-pages 分支
+   （在此之前，dowloads 计数徽章暂时显示为失效占位）
+4. 之后每日 04:00 UTC 自动更新；合并 dev → main 后，把上文下载链接中的
+   `dev` 改为 `main`
 
 ## Donations
 
