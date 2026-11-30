@@ -45,8 +45,8 @@ uv run python -m unittest discover -s tests -t .    # 测试（纯 stdlib）
   会话的唯一机制——不要用 argv/磁盘文件替换，除非重做了子进程链交接。
 
 ### exploit 链 —— connect*.py
-`connect.py` 按 `['connect6','connect5','connect7']` 顺序经 `import_module(name, gw)`
-加载（旧机型走 `connect1`），模块不可用时抛 `ExploitNotWorked` 自动落到下一个；模块
+`connect.py` 按 `['exploits.connect6','exploits.connect5','exploits.connect7']`
+顺序经 `import_module(name, gw)` 加载（旧机型走 `connect1`），模块不可用时抛 `ExploitNotWorked` 自动落到下一个；模块
 开头固定以 `inited_gw` 取注入的会话对象。每个模块三步走：定义注入函数（官方接口如
 arn_switch/start_binding/smartcontroller CVE-2023-26319/get_icon/datacenter7）→
 **用可观测标记验证生效**（connect6：写读 uci `iperf_test_thr` 数字；connect5：把系统
