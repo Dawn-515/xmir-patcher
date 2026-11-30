@@ -76,6 +76,9 @@ arn_switch/start_binding/smartcontroller CVE-2023-26319/get_icon/datacenter7）�
 
 - `shexec.py`：`SHEXECINFO` 字段改名与函数名运行时拼出是**刻意混淆**，用于规避
   Windows Defender 启发式检测，勿还原成规范拼写。
+- 许可证边界：仓库顶层为 MIT，但 `xmir_base/ubireader` 是 **GPL-3.0+**（且被
+  install_fw 运行时 import）——勿把它的代码移入 MIT 模块或改写其许可头；fdt 为
+  Apache-2.0、telnetlib 回移为 PSF，同样保留原头。
 - `data/` 被 `.gitignore` 忽略但其内文件均已被跟踪：往这里加新文件需 `git add -f`。
 - 远程命令一律走 `gw.run_cmd()`，不要直接用裸 socket，否则 telnet 回退链失效。
 

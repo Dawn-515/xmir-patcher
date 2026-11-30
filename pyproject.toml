@@ -7,6 +7,7 @@ name = "xmir-patcher"
 version = "0.1.0"
 description = "Firmware patcher for Xiaomi routers"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.8"
 dependencies = [
     "charset_normalizer",
