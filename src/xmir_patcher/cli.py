@@ -13,7 +13,7 @@ import sys
 import runpy
 
 _PKG_DIR = os.path.dirname(os.path.abspath(__file__))
-_SUBDIRS = ('exploits', 'install', 'formats', 'tools', 'xmir_base')
+_SUBDIRS = ('exploits', 'install', 'formats', 'tools')  # xmir_base 是 vendored，不参与分派
 
 
 def resolve(name):
